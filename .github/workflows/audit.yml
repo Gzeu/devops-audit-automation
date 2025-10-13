@@ -1,0 +1,58 @@
+name: DevOps Audit
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  audit:
+    name: DevOps Quality Audit
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Setup Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.x'
+    
+    - name: Make scripts executable
+      run: |
+        chmod +x quick-health-check.sh
+        chmod +x quality-audit-script.sh
+    
+    - name: Run Quick Health Check
+      run: |
+        echo "🚀 Running Quick Health Check..."
+        ./quick-health-check.sh
+    
+    - name: Run Python DevOps Analyzer
+      run: |
+        echo "🐍 Running DevOps Analyzer..."
+        python3 devops-analyzer.py
+    
+    - name: Run Complete Audit (on main branch)
+      if: github.ref == 'refs/heads/main'
+      run: |
+        echo "📋 Running Complete Quality Audit..."
+        ./quality-audit-script.sh
+    
+    - name: Archive audit results
+      if: always()
+      run: |
+        echo "Audit completed at $(date)" > audit-summary.txt
+        echo "Repository: ${{ github.repository }}" >> audit-summary.txt
+        echo "Commit: ${{ github.sha }}" >> audit-summary.txt
+        echo "Branch: ${{ github.ref_name }}" >> audit-summary.txt
+    
+    - name: Upload audit summary
+      if: always()
+      uses: actions/upload-artifact@v3
+      with:
+        name: audit-results
+        path: audit-summary.txt
