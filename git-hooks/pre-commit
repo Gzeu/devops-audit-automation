@@ -1,0 +1,35 @@
+#!/bin/bash
+# Pre-commit hook pentru audit automation
+
+echo "🚀 Running pre-commit audit checks..."
+
+# Rulează quick health check
+if [ -f "quick-health-check.sh" ]; then
+    echo "📋 Running quick health check..."
+    chmod +x quick-health-check.sh
+    ./quick-health-check.sh
+    if [ $? -ne 0 ]; then
+        echo "❌ Health check failed!"
+        exit 1
+    fi
+fi
+
+# Rulează Python analyzer dacă există
+if [ -f "devops-analyzer.py" ]; then
+    echo "🐍 Running DevOps analyzer..."
+    python3 devops-analyzer.py
+    if [ $? -ne 0 ]; then
+        echo "❌ DevOps analysis failed!"
+        exit 1
+    fi
+fi
+
+# Verifică pentru secrete
+echo "🔒 Checking for secrets..."
+if grep -r -i -E "(password|secret|token|api_key|private_key).*=" . --include="*.js" --include="*.ts" --include="*.py" --include="*.json" --exclude-dir=node_modules --exclude-dir=.git; then
+    echo "⚠️  Potential secrets found! Please review before committing."
+    echo "Use 'git commit --no-verify' to bypass if intentional."
+    exit 1
+fi
+
+echo "✅ All pre-commit checks passed!"
