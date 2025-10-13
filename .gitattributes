@@ -1,0 +1,39 @@
+* text=auto eol=lf
+*.{cmd,[cC][mM][dD]} text eol=crlf
+*.{bat,[bB][aA][tT]} text eol=crlf
+
+# Documents
+*.md diff=markdown
+*.tex diff=tex
+
+# Graphics
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.mov binary
+*.mp4 binary
+*.mp3 binary
+*.flv binary
+*.fla binary
+*.swf binary
+
+# Archives
+*.gz binary
+*.bz2 binary
+*.7z binary
+*.dmg binary
+*.iso binary
+*.jar binary
+*.rar binary
+*.tar binary
+*.zip binary
+*.tgz binary
+
+# Fonts
+*.ttf binary
+*.eot binary
+*.otf binary
+*.woff binary
+*.woff2 binary
