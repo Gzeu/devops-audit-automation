@@ -192,7 +192,7 @@ class DevOpsAnalyzer:
                         lines = len(f.readlines())
                         total_lines += lines
                         file_count += 1
-                except:
+                except Exception:
                     pass
         
         if total_lines > 0:
